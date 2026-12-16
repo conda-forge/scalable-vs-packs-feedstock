@@ -2,7 +2,8 @@
 set -euo pipefail
 set -x
 
-root="$SRC_DIR/libsvs-c-api"
+# conda-build sets PKG_NAME to the output being built; its source sits in a folder of that name.
+root="$SRC_DIR/$PKG_NAME"
 
 # Convert embedded .conda(s) -> .tar.bz2 and extract
 for f in "$root"/*.conda; do
@@ -34,8 +35,8 @@ fi
 
 # Licenses
 if [ -d "$root/info/licenses" ]; then
-  mkdir -p "$PREFIX/libsvs-c-api/info"
-  cp -a "$root/info/licenses" "$PREFIX/libsvs-c-api/info/"
+  mkdir -p "$PREFIX/$PKG_NAME/info"
+  cp -a "$root/info/licenses" "$PREFIX/$PKG_NAME/info/"
 fi
 
 # Regenerate info

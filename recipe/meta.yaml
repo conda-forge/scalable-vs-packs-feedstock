@@ -129,7 +129,7 @@ outputs:
 
   - name: libsvs
     version: {{ version }}
-    script: repack_libsvs.sh
+    script: repack_lib.sh
     number: {{ cf_buildnumber }}
     build:
       string: {{ libsvs_full_build_string }}
@@ -169,7 +169,7 @@ outputs:
 
   - name: libsvs-runtime
     version: {{ version }}
-    script: repack_libsvs_runtime.sh
+    script: repack_lib.sh
     number: {{ cf_buildnumber }}
     build:
       string: {{ libsvs_runtime_full_build_string }}
@@ -227,7 +227,7 @@ outputs:
 
   - name: libsvs-c-api
     version: {{ version }}
-    script: repack_libsvs_c_api.sh
+    script: repack_lib.sh
     number: {{ cf_buildnumber }}
     build:
       string: {{ libsvs_c_api_full_build_string }}
