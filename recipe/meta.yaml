@@ -1,5 +1,5 @@
 
-{% set cf_buildnumber = "0" %}
+{% set cf_buildnumber = "1" %}
 {% set py_tag = "py" + PY_VER|replace('.','') %}
 {% set intel_ch = "https://software.repos.intel.com/python/conda" %}
 
@@ -21,6 +21,9 @@
 # libsvs-runtime repack info
 {% set libsvs_runtime_build_string = "gc2320e9" %}
 {% set libsvs_runtime_sha256 = "f4a1725ef1311b005145793f01a301d3b9add4f21265ceede75079b44ef04bb7" %}
+# libsvs-c-api repack info
+{% set libsvs_c_api_build_string = "g2a125ea" %}
+{% set libsvs_c_api_sha256 = "9b68c10afec5c863cc3c325ed60ad7c633251d98deb3a91bab0adaf917b36851" %}
 
 # builds off above variables
 {% set url_string =  build_string + py_tag + "_" + intel_buildnumber %}
@@ -29,6 +32,8 @@
 {% set libsvs_full_build_string = libsvs_url_string + "_" + cf_buildnumber %}
 {% set libsvs_runtime_url_string =  libsvs_runtime_build_string + "_" + intel_buildnumber %}
 {% set libsvs_runtime_full_build_string = libsvs_runtime_url_string + "_" + cf_buildnumber %}
+{% set libsvs_c_api_url_string =  libsvs_c_api_build_string + "_" + intel_buildnumber %}
+{% set libsvs_c_api_full_build_string = libsvs_c_api_url_string + "_" + cf_buildnumber %}
 
 package:
   name: scalable-vs-packs
@@ -46,6 +51,10 @@ source:
   - url: {{ intel_ch }}/{{ target_platform }}/libsvs-runtime-{{ version }}-{{ libsvs_runtime_url_string }}.conda
     folder: libsvs-runtime
     sha256: {{ libsvs_runtime_sha256 }}
+    no_hoist: true
+  - url: {{ intel_ch }}/{{ target_platform }}/libsvs-c-api-{{ version }}-{{ libsvs_c_api_url_string }}.conda
+    folder: libsvs-c-api
+    sha256: {{ libsvs_c_api_sha256 }}
     no_hoist: true
 
 build:
@@ -215,6 +224,56 @@ outputs:
           EOF
         - cmake . -DCMAKE_PREFIX_PATH=$PREFIX
         - test -f CMakeCache.txt
+
+  - name: libsvs-c-api
+    version: {{ version }}
+    script: repack_libsvs_c_api.sh
+    number: {{ cf_buildnumber }}
+    build:
+      string: {{ libsvs_c_api_full_build_string }}
+      skip: True  # [not linux64]
+      binary_relocation: false
+      detect_binary_files_with_prefix: false
+      missing_dso_whitelist:
+        - /lib64/ld-linux-x86-64.so.2
+        - /lib64/libpthread.so.0
+        - /lib64/libm.so.6
+        - /lib64/libdl.so.2
+        - /lib64/libc.so.6
+        - $RPATH/libpthread.so.0
+        - $RPATH/libm.so.6
+        - $RPATH/libdl.so.2
+        - $RPATH/libc.so.6
+    requirements:
+      host:
+        - conda-package-handling
+      run:
+        - libstdcxx >=7
+        - libgcc >=7
+    about:
+      home: https://intel.github.io/ScalableVectorSearch/index.html
+      license: Intel Simplified Software License (Version October 2022)
+      license_file:
+        - libsvs-c-api/info/licenses/distributions/LICENSE
+        - libsvs-c-api/info/licenses/ScalableVectorSearch/THIRD-PARTY-PROGRAMS
+      summary: Scalable Vector Search C API library
+      dev_url: https://github.com/intel/ScalableVectorSearch
+      doc_url: https://intel.github.io/ScalableVectorSearch/index.html
+    test:
+      requires:
+        - {{ compiler('c') }}
+      commands:
+        - test -f $PREFIX/lib/libsvs_c_api.so
+        - test ! -e $PREFIX/lib/libsvs_c_api.a
+        - test -f $PREFIX/include/svs/c/svs_c.h
+        - test -f $PREFIX/lib/cmake/svs_c_api/svs_c_apiConfig.cmake
+        # Checks the reported version; headers go through -include because conda-build drops '#' lines here.
+        - |
+          cat > version.c << 'EOF'
+          int main(void) { puts(svs_get_version_string()); return strcmp(svs_get_version_string(), "{{ version }}") != 0; }
+          EOF
+        - $CC -include stdio.h -include string.h -include svs/c/svs_c.h version.c -I$PREFIX/include -L$PREFIX/lib -lsvs_c_api -Wl,-rpath,$PREFIX/lib -o version
+        - ./version
 
 # pleases the linter
 about:
