@@ -91,6 +91,8 @@ outputs:
       host:
         - python
         - conda-package-handling
+        - libstdcxx
+        - libgcc
       run:
         - python
         - numpy
@@ -149,6 +151,8 @@ outputs:
     requirements:
       host:
         - conda-package-handling
+        - libstdcxx
+        - libgcc
       run:
         - libstdcxx
         - libgcc
@@ -192,6 +196,9 @@ outputs:
     requirements:
       host:
         - conda-package-handling
+        - libstdcxx
+        - libgcc
+        - libgomp
       run:
         - libstdcxx
         - libgcc
@@ -247,6 +254,8 @@ outputs:
     requirements:
       host:
         - conda-package-handling
+        - libstdcxx
+        - libgcc
       run:
         - libstdcxx >=7
         - libgcc >=7
