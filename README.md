@@ -246,4 +246,5 @@ Feedstock Maintainers
 * [@jharlow-intel](https://github.com/jharlow-intel/)
 * [@mihaic](https://github.com/mihaic/)
 * [@napetrov](https://github.com/napetrov/)
+* [@yuejiaointel](https://github.com/yuejiaointel/)
 
