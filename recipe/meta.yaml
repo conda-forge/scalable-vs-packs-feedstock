@@ -6,21 +6,21 @@
 # gonna have to change these every time we repack new SVS packages
 # scalable-vs repack info
 {% set intel_buildnumber = "0" %}
-{% set build_string = "gc2320e9" %}
-{% set version = "0.5.1" %}
+{% set build_string = "g74aed99" %}
+{% set version = "0.6.0" %}
 {% set sha256_map = {
-  "py310": "34005fe38cfc4c21ed0d5dd02ea9dc3b931e7c448d18c6f6476cd8f613dec87c",
-  "py311": "e5aaaf946c8e5d9cb0f87c0e0049b13fcb0edf3d252dc67186e32ed0246000c2",
-  "py312": "beba12874cedb9ca106031045886b5d28c7bfdceb244722ac102fa7c43600652",
-  "py313": "bb411bb87eee11d1fb5e45e43d321a4792cac9dfb345d884c117e84de1af4a92",
-  "py314": "b545dcb43ee5fa09dd020ac0d43035269df67beae5b43368c17c1d7e1b424718"
+  "py310": "e07423eb36af4d235c63fc217d37dc37abaed05a91232002c2bddb43f198d18c",
+  "py311": "688eddc39f924b73da1db1078361140f9478544efcbdb1e1079beb83d5a46bcb",
+  "py312": "2cc70c84a8bf1ee1188cb3d875e53b5579ef34453a89622e99ff0083acdd8fad",
+  "py313": "e7ce75cfbc14c724f1d39f8d1080bbb5331b5a2466ab55a350f695f294597181",
+  "py314": "bdf4327752e11b90fb5d60c08335cb4dac8289696c913ed63b9bc1f293ba25d8"
 } %}
 # libsvs repack info
-{% set libsvs_build_string = "gc2320e9" %}
-{% set libsvs_sha256 = "87f7be6e942bca321ee6c395aba87e291ce1dd5430eed703cbd40c8b4d1b4a6a" %}
+{% set libsvs_build_string = "g74aed99" %}
+{% set libsvs_sha256 = "cfe9e31087f11d2bba437d87ea7178b6f0c53dd92f45952ec32b31bf6099d45b" %}
 # libsvs-runtime repack info
-{% set libsvs_runtime_build_string = "gc2320e9" %}
-{% set libsvs_runtime_sha256 = "f4a1725ef1311b005145793f01a301d3b9add4f21265ceede75079b44ef04bb7" %}
+{% set libsvs_runtime_build_string = "g74aed99" %}
+{% set libsvs_runtime_sha256 = "3c46372502156c2240a5d335e1a8ab2f88882745045e07925a173d159f607915" %}
 
 # builds off above variables
 {% set url_string =  build_string + py_tag + "_" + intel_buildnumber %}
